@@ -861,7 +861,7 @@ const PG_ELECTIVE_BANK = {
   technical: [
     { code:'PMGT5873', name:'Project Economics and Procurement', sem:'S1' },
     { code:'PMGT5895', name:'Contracts Management', sem:'S1' },
-    { code:'PMGT5887', name:'Computer Applications', sem:'S1 + S2' },
+    { code:'PMGT5887', name:'Computer Applications', sem:'S2' },  // S2 only in 2027 (confirmed Dec 2026)
     { code:'PMGT5889', name:'Project Controls', sem:'S2' },
     { code:'PMGT6885', name:'Project Placement Special Topic', sem:'S1 + S2', note:'P 48cp of 5000/6000-level units, WAM \u226575 & Director approval' },
     { code:'PMGT5866', name:'Quantitative Methods: Project Management', sem:'\u2014' },
@@ -1125,14 +1125,14 @@ function renderPGAwardRequirements(award) {
 
 // Renders semester-offering pills exactly as the Undergraduate Sample Course
 // Plans page does — one badge per offering, S1 green / S2 orange — so a unit
-// offered in both semesters shows both badges side by side. Units with no
-// confirmed semester (not offered this year, and it isn't yet known whether
-// they'll run next year) get a neutral "Availability TBC" badge instead.
+// offered in both semesters shows both badges side by side. Units not
+// running in 2027 (per the School's 2027 unit availability list) get a
+// neutral "Not offered in 2027" badge instead and can't be placed.
 function pgOfferingBadges(sem) {
   if (sem === 'S1 + S2') return '<span class="badge badge-s1">S1</span><span class="badge badge-s2">S2</span>';
   if (sem === 'S1') return '<span class="badge badge-s1">S1</span>';
   if (sem === 'S2') return '<span class="badge badge-s2">S2</span>';
-  return '<span class="badge badge-tbc">Availability TBC</span>';
+  return '<span class="badge badge-tbc">Not offered in 2027</span>';
 }
 
 function pgUnitTile(u, dimmed, dimNote, removeSlotId) {

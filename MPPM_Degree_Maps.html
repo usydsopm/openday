@@ -776,7 +776,7 @@ html.embed #mp-paused-banner { display:none; }
   <div id="pg-capture-root" style="background:var(--bg);padding:clamp(6px,2.2vw,22px);border-radius:14px;">
     <div id="pg-banner" style="background:var(--usyd-red);border-radius:12px;padding:clamp(8px,2vw,20px) clamp(10px,2.4vw,24px);margin-bottom:clamp(8px,2vw,20px);">
       <div id="pg-title" style="font-family:var(--font-heading);font-weight:700;font-size:clamp(12px,2.2vw,22px);line-height:1.2;color:white;">Master of Project and Program Management</div>
-      <div id="pg-disclaimer" style="font-family:var(--font-body);font-size:clamp(7px,1vw,11px);font-style:italic;color:rgba(255,255,255,.8);margin-top:4px;">This is a sample course plan only, for the Master of Project and Program Management (online). Unit availability is based on the 2026 online timetable and may change. Always confirm current requirements against the official Handbook.</div>
+      <div id="pg-disclaimer" style="font-family:var(--font-body);font-size:clamp(7px,1vw,11px);font-style:italic;color:rgba(255,255,255,.8);margin-top:4px;">This is a sample course plan only, for the Master of Project and Program Management (online). Unit availability is based on the 2027 unit availability list and may change. Always confirm current requirements against the official Handbook.</div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;">
         <div id="pg-load-tabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-right:10px;"></div>
         <div id="pg-commencing-tabs" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
@@ -800,7 +800,7 @@ html.embed #mp-paused-banner { display:none; }
       </div>
       <div id="mp-load-note" style="font-size:12px;color:var(--text);margin:0 0 4px;font-weight:600;"></div>
       <div id="mp-caveat" style="font-size:11px;color:var(--text-muted);margin:0 0 6px;font-style:italic;display:none;"></div>
-      <div id="pg-dnd-hint" style="font-size:11px;color:var(--text-muted);margin:0 0 16px;font-style:italic;">Each unit runs in one online teaching session: S1COPA and S1COPB (Semester 1), S2COPA and S2COPB (Semester 2) &mdash; a lighter badge is session A, a solid badge is session B. Drag a unit from the Elective Bank onto an open elective slot &mdash; or on a touchscreen, tap a unit then tap the slot. Slots only accept units offered in that slot's session. Units marked Not offered in 2026 can't be placed in the plan.</div>
+      <div id="pg-dnd-hint" style="font-size:11px;color:var(--text-muted);margin:0 0 16px;font-style:italic;">Each unit runs in one online teaching session: S1COPA and S1COPB (Semester 1), S2COPA and S2COPB (Semester 2) &mdash; a lighter badge is session A, a solid badge is session B. Drag a unit from the Elective Bank onto an open elective slot &mdash; or on a touchscreen, tap a unit then tap the slot. Slots only accept units offered in that slot's session. Units marked Not offered in 2027 can't be placed in the plan.</div>
 
       <div class="pg-two-col" style="display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:stretch;">
         <div id="pg-grid" style="min-width:0;height:100%;"></div>
@@ -814,12 +814,12 @@ html.embed #mp-paused-banner { display:none; }
 
 <script>
 // ─── Master of Project and Program Management (online) ───────────────────
-// Source: 2026 Handbook "Online unit of study table" + the 2026 online
-// timetable. Every unit runs in ONE online teaching session per year:
+// Source: 2026 Handbook "Online unit of study table" + the School's 2027
+// unit availability list (Dec 2026). Every unit runs in ONE online teaching session per year:
 //   S1COPA / S1COPB = PG Online session 1A / 1B   (Semester 1)
 //   S2COPA / S2COPB = PG Online session 2A / 2B   (Semester 2)
-// A unit with period:null isn't offered in 2026: it shows a "Not offered in
-// 2026" badge and can't be placed in the plan.
+// A unit with period:null isn't offered in 2027: it shows a "Not offered in
+// 2027" badge and can't be placed in the plan.
 
 // Paste the full URLs here to show the link buttons in the banner (a button
 // is only drawn when its URL is filled in).
@@ -831,10 +831,10 @@ const MP_LINKS = {
 // Session names + teaching dates, by calendar year. A year with no entry
 // simply shows no dates (e.g. 2027 until those dates are published).
 const MP_SESSIONS = {
-  S1COPA: { name:'PG Online session 1A', dates:{ 2026:'23/02/2026 \u2013 05/04/2026' } },
-  S1COPB: { name:'PG Online session 1B', dates:{ 2026:'20/04/2026 \u2013 31/05/2026' } },
-  S2COPA: { name:'PG Online session 2A', dates:{ 2026:'03/08/2026 \u2013 13/09/2026' } },
-  S2COPB: { name:'PG Online session 2B', dates:{ 2026:'28/09/2026 \u2013 08/11/2026' } },
+  S1COPA: { name:'PG Online session 1A', dates:{ 2026:'23/02/2026 \u2013 05/04/2026', 2027:'22/02/2027 \u2013 04/04/2027' } },
+  S1COPB: { name:'PG Online session 1B', dates:{ 2026:'20/04/2026 \u2013 31/05/2026', 2027:'19/04/2027 \u2013 30/05/2027' } },
+  S2COPA: { name:'PG Online session 2A', dates:{ 2026:'03/08/2026 \u2013 13/09/2026', 2027:'02/08/2027 \u2013 12/09/2027' } },
+  S2COPB: { name:'PG Online session 2B', dates:{ 2026:'28/09/2026 \u2013 08/11/2026', 2027:'27/09/2027 \u2013 07/11/2027' } },
 };
 
 const MP_UNITS = {
@@ -848,7 +848,7 @@ const MP_UNITS = {
   OPMG6891: { name:'Risk Dynamics and Resilience',              kind:'elective', period:'S1COPB' },
   OPMG6871: { name:'Project Planning and Delivery',             kind:'elective', period:'S2COPB' },
   OPMG6878: { name:'Communications and Stakeholder Engagement', kind:'elective', period:'S2COPB' },
-  ODAT5014: { name:'Data Governance and Ethics',                kind:'elective', period:'S2COPB' },
+  ODAT5014: { name:'Data Governance and Ethics',                kind:'elective', period:null },  // not running in 2027 (Dec 2026)
   OPMG6874: { name:'Digital Project Delivery',                  kind:'elective', period:null },
   OPMG6896: { name:'Sustainability and Innovation',             kind:'elective', period:null },
   OPMG6872: { name:'Project Leadership',                        kind:'elective', period:null },
@@ -877,7 +877,7 @@ const MP_CAVEATS = {
 // (S1COPA#1, S1COPB#1, S2COPB#1, S2COPB#2) in plan order, so placements carry
 // across every load and commencing combination. Session teaching dates are
 // looked up by calendar year, counting from MP_START_YEAR.
-const MP_START_YEAR = 2026;
+const MP_START_YEAR = 2027;
 const unit = code => ({ type:'unit', code });
 const elec = () => ({ type:'elective' });
 const sess = (period, ...slots) => ({ period, slots: slots.map(s => s.type === 'elective' ? { ...s, period } : s) });
@@ -961,7 +961,7 @@ const mpOffered = (code, period) => !!MP_UNITS[code] && MP_UNITS[code].period ==
 // Session A badges are light, session B badges are solid, so COPA and COPB
 // are easy to tell apart at a glance (green = Semester 1, orange = Semester 2).
 function mpPeriodBadge(p) {
-  if (!p) return '<span class="badge badge-tbc">Not offered in 2026</span>';
+  if (!p) return '<span class="badge badge-tbc">Not offered in 2027</span>';
   const sem = p.startsWith('S1') ? 'badge-s1' : 'badge-s2';
   return `<span class="badge ${sem}${p.endsWith('B') ? ' mp-solid' : ''}">${p}</span>`;
 }
@@ -1077,7 +1077,7 @@ function renderMPBank() {
     const offered = !!u.period;
     const draggable = offered && !placedSlot;
     const selected = mpSelectedCode === code;
-    const title = !offered ? 'Not offered in 2026 \u2014 can\u2019t be added to the plan' : (draggable ? 'Drag, or tap to select, then tap a matching open slot' : '');
+    const title = !offered ? 'Not offered in 2027 \u2014 can\u2019t be added to the plan' : (draggable ? 'Drag, or tap to select, then tap a matching open slot' : '');
     return `<div class="eb-unit pg-eb-lead${selected ? ' pg-eb-selected' : ''}" style="width:calc(50% - 5px);flex:0 0 calc(50% - 5px);${placedSlot ? 'opacity:.5;' : ''}${offered ? '' : 'cursor:default;'}"
         ${draggable ? `draggable="true" ondragstart="mpDragStart(event,'${code}')" onclick="mpTapSelect(event,'${code}')"` : ''} title="${title}">
       <div class="eb-unit-code">${code}</div>

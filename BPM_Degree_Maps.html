@@ -1934,7 +1934,10 @@ const ENG_STREAMS = {
       {year:2, s1:['PMGT1860','CIVL1802','AMME2261','AMME2000','ENGP1003'], s2:['PMGT1852','CIVL2010','AMME2262','CHEM1111','ENGP2001']},
       {year:3, s1:['PMGT2855','PMGT1863','ENSC2001','CHNG2803','ENGP2002'], s2:['PMGT2822','PMGT1711','CIVL3614','CIVL2410','ENGP2003']},
       {year:4, s1:['PMGT2711','CHNG5005','ENVE3001','MECH3261','ENGP3001'], s2:['PMGT2854','PMGT2821','ENVE3004','ENVE3002','ENGP3002']},
-      {year:5, s1:['PMGT3858','PMGT2851','ENVE4800','ENVE4811','BLANK'],    s2:['PMGT3854','CIVL5351','CHNG5003','ENVE4812','BLANK']},
+      // 2027 handbook puts PMGT3854 in Y5S2, but lists it as Semester 1
+      // only. Swapped with ENVE4800 (offered S1 and S2) at SoPM's request,
+      // Dec 2026.
+      {year:5, s1:['PMGT3858','PMGT2851','PMGT3854','ENVE4811','BLANK'],    s2:['ENVE4800','CIVL5351','CHNG5003','ENVE4812','BLANK']},
     ],
   },
   mechanicalSpace: {
